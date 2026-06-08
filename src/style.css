@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --lux-bg: #050504;
+    --lux-panel: #11100d;
+    --lux-text: #f7f0df;
+    --lux-muted: #a79d8d;
+    --lux-gold: #b99457;
+    --lux-mint: #8bd3c7;
+    --lux-rose: #d987bb;
+  }
+
+  body {
+    background-color: var(--lux-bg);
+    color: var(--lux-text);
+    background-image: 
+      radial-gradient(at 10% 0%, rgba(185, 148, 87, 0.1) 0px, transparent 45%),
+      radial-gradient(at 90% 100%, rgba(139, 211, 199, 0.08) 0px, transparent 45%);
+    background-attachment: fixed;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Glassmorphism Presets */
+.glass-panel {
+  background: rgba(18, 18, 24, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(139, 92, 246, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.25);
+  transform: translateY(-4px);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: white;
+  transition: all 0.2s ease-in-out;
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: #8b5cf6;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+/* Dynamic Ambient Glow Effects */
+.glow-purple {
+  filter: drop-shadow(0 0 15px rgba(139, 92, 246, 0.4));
+}
+
+.glow-blue {
+  filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.4));
+}
+
+.neon-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.neon-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: all 0.5s ease;
+}
+
+.neon-btn:hover::before {
+  left: 100%;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08080a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes luxury-rainbow-pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: hue-rotate(0deg) saturate(1);
+  }
+  50% {
+    transform: scale(1.08);
+    filter: hue-rotate(170deg) saturate(1.35);
+  }
+}
+
+@keyframes luxury-curtain-lift {
+  0%, 78% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-110%);
+  }
+}
+
+@keyframes dashboard-content-enter {
+  0%, 72% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.luxury-intro-curtain {
+  animation: luxury-curtain-lift 6.35s cubic-bezier(0.74, 0, 0.16, 1) forwards;
+  will-change: transform;
+}
+
+.intro-avatar-ring {
+  width: 132px;
+  height: 132px;
+  padding: 5px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(from 0deg, #ff4d8d, #ffd166, #4ade80, #38bdf8, #a78bfa, #ff4d8d);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.12), 0 0 44px rgba(255,255,255,0.2);
+  animation: luxury-rainbow-pulse 1.05s ease-in-out infinite;
+}
+
+.dashboard-enter {
+  animation: dashboard-content-enter 6.45s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luxury-intro-curtain {
+    animation-duration: 1ms;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .intro-avatar-ring,
+  .dashboard-enter {
+    animation: none;
+  }
+}
